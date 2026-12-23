@@ -2,8 +2,10 @@ name: Curiosity Automation
 
 on:
   schedule:
-    # Four original psychology Shorts per week (Mon/Tue/Thu/Sat). Publish at 6 PM New York time.
-    - cron: '30 15 * * 1,2,4,6'
+    # Controlled experiment: two Shorts (Tue/Thu) and one long-form episode (Sun).
+    # 14:00 UTC is an operational slot, not an algorithmic boost claim.
+    - cron: '0 14 * * 2,4'
+    - cron: '0 14 * * 0'
   workflow_dispatch:
     inputs:
       type:
@@ -69,8 +71,12 @@ jobs:
           NICHE: "Everyday psychology, human behaviour, cognitive biases and practical self-understanding"
           VOICE_NAME: "en-US-ChristopherNeural"
         run: |
-          TYPE="${{ github.event.inputs.type }}"
-          if [ -z "$TYPE" ]; then TYPE="short"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "0 14 * * 0" ]; then TYPE="long"; else TYPE="short"; fi
+          else
+            TYPE="${{ github.event.inputs.type }}"
+            if [ -z "$TYPE" ]; then TYPE="short"; fi
+          fi
           if [ "${{ github.event.inputs.private_test_upload }}" = "true" ]; then
             python -m src.main --type "$TYPE" --style psych_stickman --schedule-for evening --private-test-upload
           else

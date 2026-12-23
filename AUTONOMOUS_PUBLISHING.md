@@ -8,9 +8,9 @@ The system creates original scripts, retrieves scholarly context, generates scen
 
 ## Publishing cadence
 
-- Four Shorts per week (Monday, Tuesday, Thursday and Saturday).
-- One 8–10 minute documentary every Sunday.
-- Target publish time: 6:00 PM America/New_York. Python's `zoneinfo` handles daylight-saving changes.
+- Two original Shorts per week (Tuesday and Thursday) and one 8–12 minute long-form explainer every Sunday.
+- GitHub Actions dispatches at 14:00 UTC. Treat this as an operational slot; YouTube does not promise a recommendation boost from a particular publish time.
+- The workflow selects long-form for Sunday and Shorts for Tuesday/Thursday. Scheduled publishing stays disabled until the owner explicitly enables `YOUTUBE_AUTOPUBLISH_ENABLED`; manual runs stay private by default.
 - Workflows serialize publishing to protect topic history and avoid overlapping renders.
 
 ## Zero-subscription design

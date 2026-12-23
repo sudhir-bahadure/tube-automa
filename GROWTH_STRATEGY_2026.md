@@ -1,4 +1,4 @@
-# MARROW PSYCHOLOGY — YouTube Growth & Monetization Plan (November 2026)
+# MARROW PSYCHOLOGY — YouTube Growth & Monetization Plan (December 2026)
 
 ## Executive decision
 
@@ -8,13 +8,11 @@ The business objective is not upload volume. It is qualified long-form watch tim
 
 ## Current system status
 
-- Development branch: `feature/tube-automa-2.0`
-- Pull request: https://github.com/sudhir-bahadure/tube-automa/pull/1
-- Main branch is unchanged.
-- CI has passed on multiple recent commits, including dependency pinning and the fail-closed rendering tests. Recheck the latest commit's Actions result before merging; a passing test suite still does not replace a real private YouTube upload.
-- No live YouTube upload has been performed by this new pipeline. The first upload must remain private and be inspected in YouTube Studio.
-- The scheduled workflows only run on the repository's default branch. They will become active after this work is merged into `main`.
-- YouTube OAuth credentials are not visible to the code integration. The runtime guard requires both the authenticated channel title and exact channel ID to match `MARROW PSYCHOLOGY`. Public scheduling remains off until explicitly enabled after a private test.
+- The project is on the `main` line and the private upload path has been exercised successfully. The test short “The Weight of Asking” processed in HD and remains private.
+- The latest private test exposed an editorial issue: its first research links did not match the topic. The research layer is being tightened to reject weakly related abstracts before they reach a script or description.
+- Scheduled public publishing remains gated. The workflow must retain private manual runs and exact channel identity checks; a private pipeline test does not certify a new video for public release.
+- YouTube Studio also showed an owner identity-verification request. The channel owner must complete any requested account documentation in Studio before relying on YPP application features.
+- The initial operating cadence is now two Shorts and one long-form episode weekly. No upload target overrides factual accuracy, originality or viewer value.
 
 ## Monetization route
 
@@ -69,10 +67,10 @@ Do not start with seven Shorts every week. Start with a controlled cadence that 
 | Format | Cadence | Target length | Purpose |
 |---|---:|---:|---|
 | Original long-form explainer | 1/week | 8–12 minutes | Watch hours, trust, deeper learning |
-| Companion Shorts | 4/week | 30–50 seconds | Discovery and subscriber conversion |
+| Companion Shorts | 2/week | 30–50 seconds | Discovery and subscriber conversion |
 | Community post | 1/week when available | Poll/question | Learn audience interests and invite discussion |
 
-The current schedule is four Shorts per week (Monday, Tuesday, Thursday and Saturday) plus one Sunday long-form episode. Keep this as a 90-day controlled experiment; do not increase frequency until retention, returning viewers and video quality justify it.
+The workflow schedules Shorts on Tuesday and Thursday and one long-form episode on Sunday (14:00 UTC). Run this for 90 days only after public scheduling is intentionally enabled. Treat upload time as an operational choice, not a ranking tactic. Do not increase frequency until retention, returning viewers and editorial quality justify it.
 
 Each Short should be a distinct mini-explainer related to the weekly long-form theme—not merely a duplicate cut-down. It should point viewers to the relevant full episode when a matching video exists.
 
@@ -227,7 +225,7 @@ Do not build the business around Shorts ad revenue alone. Shorts revenue is allo
 - Confirm GitHub Actions schedules, timezone, permissions and secrets after merge.
 - Perform one controlled private/unlisted test upload; verify processing, scheduled publish time, thumbnail, captions and description before public rollout.
 - Ensure no workflow can accidentally publish to the wrong channel.
-- Change Shorts cadence from daily to four days/week for the first experiment.
+- Keep the controlled cadence at two Shorts and one long-form episode per week; review quality and analytics before increasing it.
 
 ### P1 — growth instrumentation
 - Implement YouTube Analytics API reports.
@@ -264,7 +262,7 @@ Do not build the business around Shorts ad revenue alone. Shorts revenue is allo
 | Schedule not firing | GitHub scheduled workflows run from the default branch; verify after merge |
 | Monetization rejection | Whole-channel review against current YPP policies before applying |
 
-## Current YouTube policy notes (November 2026)
+## Current YouTube policy notes (December 2026)
 
 - India is included in the expanded YPP country list.
 - Full ad revenue threshold is 1,000 subscribers plus 4,000 qualified public long-form watch hours OR 10 million qualified Shorts views through Jan 31, 2027; announced new-applicant threshold from Feb 1, 2027 is 8,000 watch hours OR 20 million Shorts views.

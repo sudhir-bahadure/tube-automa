@@ -53,6 +53,30 @@ def response(json_data=None, content=b""):
 
 
 class ResearchEngineTests(unittest.TestCase):
+    def test_rejects_papers_unrelated_to_the_requested_topic(self):
+        topic = "Why people sometimes avoid asking for help"
+        self.assertFalse(ResearchEngine._is_relevant(
+            topic,
+            "Pancreatogenic diabetes",
+            "This paper examines diabetes diagnosis and treatment outcomes in adult patients.",
+        ))
+        self.assertFalse(ResearchEngine._is_relevant(
+            topic,
+            "Postpartum depression",
+            "This review describes postpartum depression and clinical treatment options.",
+        ))
+        self.assertTrue(ResearchEngine._is_relevant(
+            topic,
+            "Barriers to seeking psychological help",
+            "Stigma and reluctance can affect decisions to seek help from another person.",
+        ))
+
+    def test_pubmed_query_uses_subject_terms_not_framing_words(self):
+        query = ResearchEngine._pubmed_query("Why people sometimes avoid asking for help")
+        self.assertIn("avoid", query)
+        self.assertIn("asking", query)
+        self.assertNotIn("sometimes", query)
+
     def test_prefers_europe_pmc_when_usable_sources_exist(self):
         engine = ResearchEngine()
         payload = {"resultList": {"result": [EUROPE_ARTICLE]}}

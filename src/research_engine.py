@@ -20,6 +20,22 @@ class ResearchEngine:
     PUBMED_SEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
     PUBMED_FETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
     USER_AGENT = "TubeAutoma/2.1 educational-psychology-video-research"
+    RELEVANCE_STOP_WORDS = {
+        "the", "and", "for", "with", "from", "why", "how", "what", "when",
+        "where", "who", "you", "your", "our", "their", "about", "into",
+        "over", "under", "that", "this", "these", "those", "nobody",
+        "people", "noticed", "panicking", "because", "does", "do", "are",
+        "was", "were", "can", "will", "could", "would", "should", "sometimes",
+        "often", "may", "might", "make", "makes", "made", "feel", "feels",
+        "feeling", "same", "different", "more", "less", "one", "two", "thing",
+        "things", "into", "across", "once", "still", "even", "much", "many",
+        "some", "very", "really", "not", "always", "sometimes", "there", "when",
+    }
+    RELEVANCE_ALIASES = {
+        "ask": {"ask", "asking", "asked", "seek", "seeking", "request", "requesting"},
+        "help": {"help", "support", "assistance"},
+        "avoid": {"avoid", "avoiding", "avoided", "avoidance", "barrier", "reluctant", "reluctance", "stigma", "fear"},
+    }
 
     @staticmethod
     def _clean_text(value):
@@ -27,12 +43,60 @@ class ResearchEngine:
         return re.sub(r"\s+", " ", value).strip()
 
     @staticmethod
+    def _normalise_token(token):
+        """Apply small, conservative suffix rules without another dependency."""
+        token = token.lower()
+        if token.endswith("ies") and len(token) > 4:
+            return token[:-3] + "y"
+        if token.endswith("ing") and len(token) > 5:
+            token = token[:-3]
+            if len(token) > 2 and token[-1] == token[-2]:
+                token = token[:-1]
+            return token
+        if token.endswith("ed") and len(token) > 4:
+            return token[:-2]
+        if token.endswith("s") and len(token) > 4:
+            return token[:-1]
+        return token
+
+    @classmethod
+    def _topic_terms(cls, text):
+        terms = []
+        for token in re.findall(r"[a-zA-Z]{3,}", str(text or "").lower()):
+            normalised = cls._normalise_token(token)
+            if normalised not in cls.RELEVANCE_STOP_WORDS and normalised not in terms:
+                terms.append(normalised)
+        return terms
+
+    @classmethod
+    def _is_relevant(cls, topic, title, abstract):
+        """Reject bibliographic hits with too little topical overlap."""
+        topic_terms = cls._topic_terms(topic)
+        if not topic_terms:
+            return False
+
+        title_terms = set(cls._topic_terms(title))
+        source_terms = title_terms | set(cls._topic_terms(abstract))
+        matches = set()
+        title_matches = set()
+        for term in topic_terms:
+            aliases = set(cls.RELEVANCE_ALIASES.get(term, {term}))
+            aliases.add(term)
+            if aliases & source_terms:
+                matches.add(term)
+            if aliases & title_terms:
+                title_matches.add(term)
+
+        required = 1 if len(topic_terms) == 1 else 2
+        return len(matches) >= required and (bool(title_matches) or len(matches) >= 3)
+
+    @staticmethod
     def _pubmed_query(topic):
         stop_words = {
             "the", "and", "for", "with", "from", "why", "how", "what", "when",
             "where", "who", "you", "your", "our", "their", "about", "into",
             "over", "under", "that", "this", "these", "those", "nobody",
-            "people", "noticed", "panicking", "because", "does", "do", "are",
+            "people", "noticed", "panicking", "sometimes", "often", "because", "does", "do", "are",
             "was", "were", "can", "will", "could", "would", "should",
         }
         tokens = []
@@ -73,6 +137,9 @@ class ResearchEngine:
             title = self._clean_text(item.get("title", ""))
             abstract = self._clean_text(item.get("abstractText", ""))
             if not title or len(abstract) < 120:
+                continue
+            if not self._is_relevant(topic, title, abstract):
+                logger.debug("Skipping Europe PMC result with weak topic overlap: %s", title)
                 continue
 
             year = (
@@ -173,6 +240,9 @@ class ResearchEngine:
                     abstract_parts.append(f"{label}: {text}" if label else text)
             abstract = " ".join(abstract_parts)
             if not title or len(abstract) < 120:
+                continue
+            if not self._is_relevant(topic, title, abstract):
+                logger.debug("Skipping PubMed result with weak topic overlap: %s", title)
                 continue
 
             journal_node = article_node.find("./Journal/Title")
