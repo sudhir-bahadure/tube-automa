@@ -5,7 +5,12 @@ import re
 import subprocess
 
 
-def validate_script_data(script_data, is_short=False):
+def validate_script_data(
+    script_data,
+    is_short=False,
+    research_context="",
+    require_source_backed_concepts=False,
+):
     """Reject malformed, empty or obviously repetitive LLM output."""
     if not isinstance(script_data, dict):
         raise ValueError("Script response must be a JSON object.")
@@ -62,6 +67,28 @@ def validate_script_data(script_data, is_short=False):
 
     if len(set(visual_prompts)) / len(visual_prompts) < 0.75:
         raise ValueError("Visual prompts are too repetitive.")
+
+    if require_source_backed_concepts:
+        source_text = re.sub(r"[^a-z0-9]+", " ", research_context.lower()).strip()
+        named_concepts = re.compile(
+            r"\b(?:the\s+)?([a-z][a-z-]*(?:\s+[a-z][a-z-]*){0,2}\s+"
+            r"(?:effect|bias|theory|syndrome|phenomenon|law|paradox|heuristic))\b",
+            re.IGNORECASE,
+        )
+        script_text = " ".join([
+            str(script_data.get("deduced_angle") or ""),
+            *spoken,
+        ])
+        unsupported = []
+        for match in named_concepts.finditer(script_text):
+            concept = re.sub(r"[^a-z0-9]+", " ", match.group(1).lower()).strip()
+            if concept not in source_text and concept not in unsupported:
+                unsupported.append(concept)
+        if unsupported:
+            raise ValueError(
+                "Named psychology concepts must appear in the retrieved research context: "
+                + ", ".join(unsupported)
+            )
     return {"scenes": len(scenes), "words": words}
 
 

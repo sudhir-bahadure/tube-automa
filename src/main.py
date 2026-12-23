@@ -196,7 +196,12 @@ async def main():
         json.dump(script_data, handle, ensure_ascii=False, indent=2)
 
     try:
-        script_check = validate_script_data(script_data, is_short=(args.type == "short"))
+        script_check = validate_script_data(
+            script_data,
+            is_short=(args.type == "short"),
+            research_context=research_context,
+            require_source_backed_concepts=(args.style == "psych_stickman"),
+        )
         logger.info(f"Script quality gate passed: {script_check}")
         with open("output/quality_report.json", "w", encoding="utf-8") as handle:
             json.dump({"script": script_check}, handle, ensure_ascii=False, indent=2)
