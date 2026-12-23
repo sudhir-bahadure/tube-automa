@@ -319,6 +319,8 @@ async def main():
             seo_description += f"\n\n🎵 Music: {music_name}"
         
         seo_tags = script_data.get('tags') or ['psychology', 'human behaviour', 'cognitive science']
+        # YouTube's Education category (27), matching YouTubeUploader's default.
+        category_id = "27"
         
         # Schedule against America/New_York so daylight-saving changes are handled.
         from datetime import datetime, timedelta, timezone
