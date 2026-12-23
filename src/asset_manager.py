@@ -337,9 +337,13 @@ class AssetManager:
                                    radius=8, fill=(36, 48, 67))
             for row in range(3):
                 yy = py - int(ph * 0.20) + row * int(ph * 0.13)
-                draw.rounded_rectangle((px - int(pw * 0.30), yy,
-                                        px + int(pw * 0.27), yy + int(ph * 0.055)),
-                                       radius=5, fill=accent if row == 0 else muted)
+                # A 5px radius on an 11px-high stroke can invert Pillow's
+                # internal bounds on 16:9 thumbnails. Use crisp rectangular
+                # message strokes to avoid a runner-dependent draw failure.
+                stroke_height = max(2, int(ph * 0.055))
+                draw.rectangle((px - int(pw * 0.30), yy,
+                                px + int(pw * 0.27), yy + stroke_height),
+                               fill=accent if row == 0 else muted)
 
         if any(word in text for word in ("clock", "time", "deadline", "hour", "minute")):
             clock_x, clock_y = int(width * 0.22), int(height * 0.38)
