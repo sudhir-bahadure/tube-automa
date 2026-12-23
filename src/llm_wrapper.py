@@ -375,7 +375,9 @@ class LLMWrapper:
            or similar named construct.
         3. Show a specific everyday example, then explain why the first interpretation can
            sometimes be wrong. Include a brief two-person mini-role-play and a useful nuance
-           or alternative explanation.
+           or alternative explanation. Use role labels consistently (such as "one colleague"
+           and "the other colleague"); do not give characters personal names. Make the
+           relevant context clear before describing how a character interprets it.
         4. End with one practical reflection or small action, not a manipulative CTA.
         5. Do not invent study names, statistics, quotes, expert credentials, diagnoses,
            or named psychological effects, biases, theories, models, frameworks,
@@ -385,10 +387,13 @@ class LLMWrapper:
         6. Avoid absolute statements about what "narcissists", "psychopaths", partners,
            coworkers, or any demographic always do. No fearbait or instructions to manipulate.
         7. Write 95–135 spoken words across 8–10 scenes. Each scene must add new information.
-        8. Narration should sound natural when read aloud by a neutral synthetic narrator.
-        9. Every scene gets a distinct, specific visual action. Use minimalist stickman
-           illustrations, expressive poses, simple props and varied compositions.
-        10. Do not reuse stock phrases, filler intros, repeated conclusions or generic CTAs.
+        8. Narration should sound natural when read aloud by a neutral synthetic narrator:
+           use complete grammatical sentences, simple phrasing, and clear referents.
+        9. Before returning JSON, reread the full narration as one story and correct
+           awkward wording, pronoun or role changes, tense shifts, and causal gaps.
+        10. Every scene gets a distinct, specific visual action. Use minimalist stickman
+            illustrations, expressive poses, simple props and varied compositions.
+        11. Do not reuse stock phrases, filler intros, repeated conclusions or generic CTAs.
 
         Return ONLY valid JSON in this exact structure:
         {{
