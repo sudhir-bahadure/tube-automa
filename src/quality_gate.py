@@ -72,7 +72,8 @@ def validate_script_data(
         source_text = re.sub(r"[^a-z0-9]+", " ", research_context.lower()).strip()
         named_concepts = re.compile(
             r"\b(?:the\s+)?([a-z][a-z-]*(?:\s+[a-z][a-z-]*){0,2}\s+"
-            r"(?:effect|bias|theory|syndrome|phenomenon|law|paradox|heuristic))\b",
+            r"(?:effect|bias|theory|syndrome|phenomenon|law|paradox|heuristic|"
+            r"model|framework|principle|cycle|curve|construct|taxonomy))\b",
             re.IGNORECASE,
         )
         script_text = " ".join([

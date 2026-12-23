@@ -371,14 +371,16 @@ class LLMWrapper:
         2. Explain ONE established psychological concept in plain language. Name it only
            when that exact name appears in the retrieved scholarly context. If no relevant
            source supports an established label, explain the behaviour in plain language
-           without inventing an "effect", "bias", "theory" or similar named construct.
+           without inventing an "effect", "bias", "theory", "model", "framework"
+           or similar named construct.
         3. Show a specific everyday example, then explain why the first interpretation can
            sometimes be wrong. Include a brief two-person mini-role-play and a useful nuance
            or alternative explanation.
         4. End with one practical reflection or small action, not a manipulative CTA.
         5. Do not invent study names, statistics, quotes, expert credentials, diagnoses,
-           or named psychological effects, biases, theories, syndromes, laws, paradoxes
-           or heuristics that do not appear in the retrieved scholarly context.
+           or named psychological effects, biases, theories, models, frameworks,
+           syndromes, laws, paradoxes or heuristics that do not appear in the retrieved
+           scholarly context.
            brain scans, or claims of scientific certainty. If evidence is mixed, say so.
         6. Avoid absolute statements about what "narcissists", "psychopaths", partners,
            coworkers, or any demographic always do. No fearbait or instructions to manipulate.

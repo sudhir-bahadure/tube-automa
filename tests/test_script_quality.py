@@ -30,7 +30,7 @@ class ScriptQualityTests(unittest.TestCase):
         ]
         script = {
             'title': 'Why asking feels hard for some people',
-            'deduced_angle': 'The burden stigma effect',
+            'deduced_angle': 'The Bayesian model',
             'scenes': scenes,
         }
         with self.assertRaisesRegex(ValueError, 'must appear in the retrieved research context'):
