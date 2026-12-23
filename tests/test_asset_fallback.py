@@ -74,6 +74,15 @@ class AssetFallbackTests(unittest.TestCase):
                 self.assertEqual(image.format, "JPEG")
             self.assertGreater(os.path.getsize(path), 5000)
 
+    def test_message_thumbnail_renders_small_phone_detail_strokes(self):
+        manager = AssetManager()
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "message-thumbnail.jpg")
+            self.assertTrue(manager.generate_thumbnail("The Ghost in the Message", path))
+            with Image.open(path) as image:
+                self.assertEqual(image.size, (1280, 720))
+                self.assertEqual(image.format, "JPEG")
+
     def test_other_styles_remain_fail_closed_without_fallback_opt_in(self):
         manager = AssetManager()
         with tempfile.TemporaryDirectory() as directory:
