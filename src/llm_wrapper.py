@@ -389,8 +389,13 @@ class LLMWrapper:
         7. Write 95–135 spoken words across 8–10 scenes. Each scene must add new information.
         8. Narration should sound natural when read aloud by a neutral synthetic narrator:
            use complete grammatical sentences, simple phrasing, and clear referents.
-        9. Before returning JSON, reread the full narration as one story and correct
-           awkward wording, pronoun or role changes, tense shifts, and causal gaps.
+        9. Before returning JSON, reread the narration as one story and verify the
+           timeline and cause-and-effect chain. A character cannot react to information
+           before hearing or seeing it; clearly identify the trigger before its effect.
+           Keep every example internally consistent, with no contradictory sequence,
+           unexplained comparison, or claim that a reaction is "higher" or "lower"
+           without stating what it is compared with. Correct awkward wording, role or
+           pronoun changes, tense shifts, and causal gaps.
         10. Every scene gets a distinct, specific visual action. Use minimalist stickman
             illustrations, expressive poses, simple props and varied compositions.
         11. Do not reuse stock phrases, filler intros, repeated conclusions or generic CTAs.
