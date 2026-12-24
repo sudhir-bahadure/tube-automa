@@ -1,9 +1,8 @@
 name: Weekly Psychology Documentary
 
 on:
-  schedule:
-    # Weekly long-form upload; scheduled for 6 PM New York time by the Python scheduler.
-    - cron: '30 16 * * 0'
+  # Manual/private long-form verification only. The daily primary workflow owns
+  # public scheduling to avoid a duplicate Sunday episode.
   workflow_dispatch:
     inputs:
       private_test_upload:
