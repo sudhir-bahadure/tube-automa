@@ -194,8 +194,9 @@ class LLMWrapper:
         an example has a contradictory or impossible timeline, a character reacts before
         receiving the relevant information, cause and effect are unclear, a comparison
         has no stated baseline, the title promises something the script does not deliver,
-        narration is confusing or ungrammatical, or the draft gives diagnosis/treatment
-        advice or presents itself as professional care. If no relevant source was
+        or the title relies on an abstract metaphor without making the psychology topic
+        or practical situation clear to a viewer, narration is confusing or ungrammatical,
+        or the draft gives diagnosis/treatment advice or presents itself as professional care. If no relevant source was
         retrieved, reject specific empirical claims and named effects that the context
         cannot support. Distinguish an illustrative example from a research finding.
 
