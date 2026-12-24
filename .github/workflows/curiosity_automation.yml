@@ -2,10 +2,9 @@ name: Curiosity Automation
 
 on:
   schedule:
-    # Controlled experiment: two Shorts (Tue/Thu) and one long-form episode (Sun).
+    # Daily test cadence: five distinct Shorts and two long-form episodes per week.
     # 14:00 UTC is an operational slot, not an algorithmic boost claim.
-    - cron: '0 14 * * 2,4'
-    - cron: '0 14 * * 0'
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       type:
@@ -72,7 +71,8 @@ jobs:
           VOICE_NAME: "en-US-ChristopherNeural"
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "0 14 * * 0" ]; then TYPE="long"; else TYPE="short"; fi
+            WEEKDAY="$(date -u +%u)"
+            if [ "$WEEKDAY" = "3" ] || [ "$WEEKDAY" = "7" ]; then TYPE="long"; else TYPE="short"; fi
           else
             TYPE="${{ github.event.inputs.type }}"
             if [ -z "$TYPE" ]; then TYPE="short"; fi
