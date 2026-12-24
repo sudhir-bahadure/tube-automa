@@ -64,7 +64,11 @@ class ResearchEngine:
         terms = []
         for token in re.findall(r"[a-zA-Z]{3,}", str(text or "").lower()):
             normalised = cls._normalise_token(token)
-            if normalised not in cls.RELEVANCE_STOP_WORDS and normalised not in terms:
+            # Check both forms because stemming can move a listed stop word
+            # (for example, "noticed" -> "notic") outside the stop-word set.
+            if (token not in cls.RELEVANCE_STOP_WORDS
+                    and normalised not in cls.RELEVANCE_STOP_WORDS
+                    and normalised not in terms):
                 terms.append(normalised)
         return terms
 
@@ -76,9 +80,11 @@ class ResearchEngine:
             return False
 
         title_terms = set(cls._topic_terms(title))
-        source_terms = title_terms | set(cls._topic_terms(abstract))
+        abstract_terms = set(cls._topic_terms(abstract))
+        source_terms = title_terms | abstract_terms
         matches = set()
         title_matches = set()
+        abstract_matches = set()
         for term in topic_terms:
             aliases = set(cls.RELEVANCE_ALIASES.get(term, {term}))
             aliases.add(term)
@@ -86,12 +92,15 @@ class ResearchEngine:
                 matches.add(term)
             if aliases & title_terms:
                 title_matches.add(term)
+            if aliases & abstract_terms:
+                abstract_matches.add(term)
 
         # A single broad word in the title is not enough: broad database
         # searches can otherwise attach a paper to an unrelated everyday topic.
-        # Require multiple title anchors plus abstract overlap for multi-term topics.
+        # Require multiple title anchors and an abstract anchor for multi-term topics.
         if len(topic_terms) >= 3:
-            return len(title_matches) >= 2 and len(matches) >= 3
+            return (len(title_matches) >= 2 and len(abstract_matches) >= 1
+                    and len(matches) >= 3)
         required = 1 if len(topic_terms) == 1 else 2
         return len(matches) >= required and bool(title_matches)
 

@@ -53,6 +53,9 @@ def response(json_data=None, content=b""):
 
 
 class ResearchEngineTests(unittest.TestCase):
+    def test_stop_words_are_removed_before_and_after_normalisation(self):
+        self.assertEqual(ResearchEngine._topic_terms("Why nobody noticed"), [])
+
     def test_rejects_papers_unrelated_to_the_requested_topic(self):
         topic = "Why people sometimes avoid asking for help"
         self.assertFalse(ResearchEngine._is_relevant(
