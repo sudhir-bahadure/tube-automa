@@ -11,6 +11,49 @@
 - Public subscriber and view counts are snapshots and change over time.
 - A successful automated workflow is evidence of production capability, not evidence that the channel has product-market fit.
 
+## Closest public channel benchmarks — 24 December 2026
+
+These three channels were selected for practical comparison with MARROW: one close English-language everyday-psychology peer, one animation-first psychology peer, and the largest accessible-psychology brand. This is not a ranked list of all psychology channels. Subscriber counts and views below are public counters surfaced by third-party trackers, not creator Studio analytics; they change and do not show why a video succeeded.
+
+### Psychology Simplified (@psychologyissimplified) — closest topic and packaging peer
+
+- vidIQ reported about **275,000 subscribers, 23.7 million views and 182 videos** on its 23 December 2026 public-stat snapshot.
+- Public title examples frame a familiar internal experience as a question or explanation, such as rehearsing conversations or feeling guilty when resting. A Prepublish sample of its late-2026 uploads shows many 12–18 minute explainers and frequent releases, but its latest indexed upload dates are not fully current.
+- Public data do not establish this channel's exact production workflow, AI voice use, or private retention.
+
+**MARROW lesson:** lead with a specific experience viewers recognize, then offer several evidence-aware explanations and a practical reflection. Do not copy titles or claim one behaviour has one certain cause.
+
+Sources: [vidIQ channel profile](https://vidiq.com/youtube-stats/channel/@psychologyissimplified/about/), [Prepublish public upload sample](https://prepublish.ai/youtube-channel/psychologyissimplified), [official YouTube channel](https://www.youtube.com/@psychologyissimplified).
+
+### PsychToons (@PsychToonsHQ) — animation-first psychology peer
+
+- YT Pro Analytics reported **228,000 subscribers, 28.8 million views and 145 videos** on its 20 December 2026 snapshot, with roughly 3.6 uploads per week. These are third-party public-counter estimates.
+- Its public descriptions emphasize visual, accessible psychology. Indexed recent videos include 15–17 minute explainers; reported public views vary substantially across topics.
+
+**MARROW lesson:** build a recognizable visual identity, but make each diagram, scene and example explain the narration. Treat its posting pace as evidence that peers publish several times weekly, not proof that volume causes growth.
+
+Sources: [YT Pro Analytics public snapshot](https://www.ytproanalytics.com/yt-stats/channel/UC7ogBsKt4AoJBu8bObb0QiA), [official YouTube channel](https://www.youtube.com/@PsychToonsHQ).
+
+### Psych2Go — large animation-led psychology and mental-wellness brand
+
+- Nexlev reported about **13.2 million subscribers and 4,081 videos** on 21 December 2026. These are third-party snapshots of public channel data.
+- Its official channel describes a collaborative effort involving animators and students and covers mental health, relationships, self-discovery and everyday psychology. Its recognizable sprout character and accessible emotional framing are brand signals; the channel's public history reflects a large catalogue built over time, not a useful new-channel upload target.
+- Public sources reviewed here do not verify its current AI voice or GitHub Actions workflow use.
+
+**MARROW lesson:** recurring characters and a consistent visual promise can help recognition. MARROW should differentiate through cited evidence, explicit uncertainty and original examples instead of adopting broad clinical or listicle claims.
+
+Sources: [Nexlev public channel snapshot](https://www.nexlev.io/youtube-stats/@psych2go), [official Psych2Go channel](https://www.youtube.com/channel/UCkJEpR7JmS36tajD34Gp4VA).
+
+### Cross-channel conclusions
+
+- All three demonstrate recognizable packaging and a repeatable audience promise. Their public numbers cannot tell us which creative choice caused growth.
+- These observed peers publish at different cadences; none establishes daily upload as a recommendation requirement.
+- Use the requested daily cadence as a controlled MARROW experiment: five genuinely distinct Shorts and two long-form episodes weekly. Review watch time, retention, subscriber gain and returning viewers by format before keeping or changing it.
+- YouTube's own guidance says discovery is personalized and reflects whether viewers choose to watch, continue watching and report satisfaction. Tags and upload time are not substitutes for those outcomes.
+- We found no reliable public evidence confirming that these three channels use GitHub Actions or AI narration. The separate case studies below have different levels of self-reporting and should not be conflated with these peers.
+
+Sources: [YouTube Search & discovery tips](https://support.google.com/youtube/answer/11914225?hl=en), [YouTube performance FAQ](https://support.google.com/youtube/answer/141805?hl=en).
+
 ## Relevant examples
 
 ### 1. Faceless relationship-psychology channel case study — AI voice confirmed
