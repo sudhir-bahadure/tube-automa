@@ -7,6 +7,11 @@ from .config import Config
 class LLMWrapper:
     def __init__(self):
         self.client = None
+        # Remember quota and model-availability failures for this workflow run so
+        # a second-pass review does not hit the same provider again.
+        self._rate_limited_models = set()
+        self._unavailable_models = set()
+        self._rate_limited_external_providers = set()
         if Config.GEMINI_API_KEY:
             # Explicitly use v1 API for stability. Retry policy stays in this
             # wrapper so provider failover is bounded and observable.
@@ -37,10 +42,12 @@ class LLMWrapper:
     def _call_external_free_providers(self, prompt):
         """Try only explicitly confirmed free accounts; each provider is called once."""
         providers = []
-        if Config.GROQ_API_KEY and Config.GROQ_FREE_TIER_CONFIRMED:
+        blocked = getattr(self, "_rate_limited_external_providers", set())
+        if Config.GROQ_API_KEY and Config.GROQ_FREE_TIER_CONFIRMED and "Groq" not in blocked:
             providers.append(("Groq", self._call_groq_free))
         if (Config.CLOUDFLARE_ACCOUNT_ID and Config.CLOUDFLARE_API_TOKEN
-                and Config.CLOUDFLARE_WORKERS_FREE_CONFIRMED):
+                and Config.CLOUDFLARE_WORKERS_FREE_CONFIRMED
+                and "Cloudflare Workers AI" not in blocked):
             providers.append(("Cloudflare Workers AI", self._call_cloudflare_free))
 
         for name, call in providers:
@@ -51,6 +58,8 @@ class LLMWrapper:
                     return result
                 print(f"{name} free fallback returned no text; trying the next configured provider.")
             except Exception as error:
+                if self._is_rate_limit(error):
+                    getattr(self, "_rate_limited_external_providers", set()).add(name)
                 # Do not retry a provider after 429: it may be a daily quota.
                 print(f"{name} free fallback failed ({type(error).__name__}): {error}")
         return None
@@ -92,12 +101,18 @@ class LLMWrapper:
         if not Config.GEMINI_FREE_TIER_ONLY:
             raise RuntimeError("Paid Gemini model routing is disabled for this project.")
 
+        blocked_models = (
+            getattr(self, "_rate_limited_models", set())
+            | getattr(self, "_unavailable_models", set())
+        )
         candidate_models = []
-        if Config.GEMINI_MODEL in Config.GEMINI_FREE_MODELS:
+        if Config.GEMINI_MODEL in Config.GEMINI_FREE_MODELS and Config.GEMINI_MODEL not in blocked_models:
             candidate_models.append(Config.GEMINI_MODEL)
         candidate_models.extend(
             model for model in self.available_gen_models
-            if model in Config.GEMINI_FREE_MODELS and model not in candidate_models
+            if model in Config.GEMINI_FREE_MODELS
+            and model not in candidate_models
+            and model not in blocked_models
         )
 
         if self.client:
@@ -116,12 +131,14 @@ class LLMWrapper:
                     except Exception as error:
                         message = str(error).lower()
                         if self._is_rate_limit(error):
+                            getattr(self, "_rate_limited_models", set()).add(current_model)
                             print(
                                 f"Gemini model {current_model} reached a free-tier limit; "
                                 "moving to the next approved free route without retrying it."
                             )
                             break
                         if "404" in message or "not found" in message:
+                            getattr(self, "_unavailable_models", set()).add(current_model)
                             print(f"Gemini model {current_model} is unavailable; trying the next approved free route.")
                             break
                         if self._is_transient(error) and attempt + 1 < attempts:
