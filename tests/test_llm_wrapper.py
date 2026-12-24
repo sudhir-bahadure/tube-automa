@@ -16,7 +16,9 @@ class PsychologyShortPromptTests(unittest.TestCase):
         self.assertEqual(result, {"title": "Test"})
         prompt = generate.call_args.args[0]
         self.assertIn("do not give characters personal names", prompt.lower())
-        self.assertIn("reread the full narration as one story", prompt.lower())
+        self.assertIn("reread the narration as one story", prompt.lower())
+        self.assertIn("timeline and cause-and-effect chain", prompt.lower())
+        self.assertIn("before hearing or seeing it", prompt.lower())
         self.assertIn("complete grammatical sentences", prompt.lower())
 
 
