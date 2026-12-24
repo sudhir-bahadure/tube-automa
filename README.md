@@ -6,8 +6,8 @@ The project is focused on original, evidence-aware psychology explainers. It is 
 
 ## What it produces
 
-- One original 8–12 minute landscape explainer each week.
-- Two distinct vertical Shorts each week, designed as companion discoveries for the weekly theme.
+- One video per day: five distinct vertical Shorts and two original 8–12 minute landscape explainers each week.
+- Shorts use fresh examples within the week's psychology themes; they are not repeated cuts of the long-form videos.
 - English narration via Edge TTS.
 - Locally rendered, scene-specific Pillow illustrations and 16:9 title-overlaid thumbnails (no external image-generation API in the active MARROW path).
 - Europe PMC research context and source links where available.
@@ -25,7 +25,8 @@ The project is focused on original, evidence-aware psychology explainers. It is 
 - YouTube upload requires both the exact channel title and `YOUTUBE_EXPECTED_CHANNEL_ID`.
 - Manual workflow runs default to a private test upload.
 - A video is uploaded privately, processing is awaited, the thumbnail is validated and uploaded, and only then can it be scheduled.
-- Scheduled public publishing stays disabled unless `YOUTUBE_AUTOPUBLISH_ENABLED=true`. The workflow cadence is two Shorts (Tuesday/Thursday) plus one long-form episode (Sunday); manual runs remain private by default.
+- The primary schedule targets one upload each day at 14:00 UTC: long-form on Wednesday and Sunday, Shorts on the other five days. This is a publishing experiment, not a promised recommendation boost. Public scheduling remains blocked until the repository variable `YOUTUBE_AUTOPUBLISH_ENABLED=true`; manual runs remain private by default.
+- The separate long-form workflow is manual only, so Sunday cannot trigger a duplicate long-form upload.
 - Failed narration, missing visuals, invalid video output or thumbnail failure stop publication.
 - Private Analytics data is used only on the ephemeral workflow runner; it is not logged, uploaded as an artifact or committed to this public repository.
 
