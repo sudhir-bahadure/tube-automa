@@ -30,6 +30,8 @@ class PsychologyShortPromptTests(unittest.TestCase):
         self.assertIn("complete grammatical sentences", prompt.lower())
         self.assertIn("review this draft for marrow psychology", review_prompt.lower())
         self.assertIn("only evidence provided", review_prompt.lower())
+        self.assertIn("abstract metaphor", review_prompt.lower())
+        self.assertIn("psychology topic", review_prompt.lower())
 
     def test_editorial_review_rejects_critical_issues(self):
         llm = LLMWrapper.__new__(LLMWrapper)
