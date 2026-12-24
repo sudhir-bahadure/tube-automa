@@ -71,6 +71,16 @@ class ResearchEngineTests(unittest.TestCase):
             "Stigma and reluctance can affect decisions to seek help from another person.",
         ))
 
+    def test_rejects_weak_curiosity_match_from_clinical_rehabilitation(self):
+        topic = "How curiosity can help people learn unfamiliar ideas"
+        title = "Serious games for rehabilitation of executive function after stroke"
+        abstract = (
+            "This study evaluates serious games for executive function rehabilitation "
+            "after stroke or head injury. The intervention supports learning and may "
+            "help patients practice selected tasks in a clinical setting."
+        )
+        self.assertFalse(ResearchEngine._is_relevant(topic, title, abstract))
+
     def test_pubmed_query_uses_subject_terms_not_framing_words(self):
         query = ResearchEngine._pubmed_query("Why people sometimes avoid asking for help")
         self.assertIn("avoid", query)

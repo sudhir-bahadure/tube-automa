@@ -87,8 +87,13 @@ class ResearchEngine:
             if aliases & title_terms:
                 title_matches.add(term)
 
+        # A single broad word in the title is not enough: broad database
+        # searches can otherwise attach a paper to an unrelated everyday topic.
+        # Require multiple title anchors plus abstract overlap for multi-term topics.
+        if len(topic_terms) >= 3:
+            return len(title_matches) >= 2 and len(matches) >= 3
         required = 1 if len(topic_terms) == 1 else 2
-        return len(matches) >= required and (bool(title_matches) or len(matches) >= 3)
+        return len(matches) >= required and bool(title_matches)
 
     @staticmethod
     def _pubmed_query(topic):
