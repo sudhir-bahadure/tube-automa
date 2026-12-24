@@ -8,10 +8,10 @@ The system creates original scripts, retrieves scholarly context, generates scen
 
 ## Publishing cadence
 
-- Two original Shorts per week (Tuesday and Thursday) and one 8–12 minute long-form explainer every Sunday.
-- GitHub Actions dispatches at 14:00 UTC. Treat this as an operational slot; YouTube does not promise a recommendation boost from a particular publish time.
-- The workflow selects long-form for Sunday and Shorts for Tuesday/Thursday. Scheduled publishing stays disabled until the owner explicitly enables `YOUTUBE_AUTOPUBLISH_ENABLED`; manual runs stay private by default.
-- Workflows serialize publishing to protect topic history and avoid overlapping renders.
+- One planned upload per day: five distinct 30–50 second Shorts and two 8–12 minute long-form explainers each week.
+- The primary GitHub Actions workflow runs at 14:00 UTC. Wednesday and Sunday are long-form; the other five days are Shorts. This is an operational cadence experiment, not a claim that daily uploads or this time receive a recommendation boost.
+- Scheduled public publishing remains blocked until `YOUTUBE_AUTOPUBLISH_ENABLED=true` is explicitly configured. It is currently unset. Manual workflow runs default to private uploads.
+- The separate long-form workflow is manual only, preventing a duplicate Sunday upload. Concurrency serializes publishing and protects topic history.
 
 ## Zero-subscription design
 
