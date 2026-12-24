@@ -492,6 +492,10 @@ class LLMWrapper:
             if not text:
                 return None
             script_data = self._extract_json(text)
+            if isinstance(script_data, dict) and topic:
+                # Keep the reviewed input topic visible in metadata. A generated
+                # metaphor can still be used in narration, but not as the sole title.
+                script_data["title"] = str(topic).strip()
             return self._review_psychology_script(
                 script_data, topic, research_notes, is_short=True
             )

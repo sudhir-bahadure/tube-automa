@@ -20,7 +20,7 @@ class PsychologyShortPromptTests(unittest.TestCase):
                 research_context="A short neutral research summary.",
             )
 
-        self.assertEqual(result, {"title": "Test"})
+        self.assertEqual(result, {"title": "Everyday misunderstandings"})
         prompt = generate.call_args_list[0].args[0]
         review_prompt = generate.call_args_list[1].args[0]
         self.assertIn("do not give characters personal names", prompt.lower())
