@@ -1,191 +1,29 @@
-# All Workflows Enhancement Summary
+# Tube Automa workflow status — December 24, 2026
 
-## 🎉 Complete! All Three Workflows Enhanced
+## MARROW Psychology production path
 
-### ✅ What Was Fixed
+The primary workflow targets one video per day: five Shorts and two long-form psychology explainers per week. A single workflow routes Wednesday and Sunday runs to long-form and the other days to Shorts. The separate long-form workflow is manual only, preventing a duplicate scheduled Sunday upload. Legacy meme automation is not part of this channel schedule.
 
-#### 1. Daily Facts (9:00 AM IST)
-**Before:**
-- Static curated facts
-- Generic "abstract" backgrounds
-- Possible repetition
+The scheduled workflow is guarded by the repository variable `YOUTUBE_AUTOPUBLISH_ENABLED`. This variable is currently unset, so scheduled public uploads are disabled. Manual private tests remain available.
 
-**After:**
-- ✅ Trending facts from Reddit (r/todayilearned, r/science, r/Damnthatsinteresting)
-- ✅ 6 varied background keywords (science, space, nature, tech, ocean, microscope)
-- ✅ Fact tracking (prevents repetition for 30 days)
-- ✅ Visual tracking (no repeated backgrounds)
+## Provider routing and cost controls
 
-#### 2. Daily Memes (9:00 PM IST)
-**Before:**
-- Same 5 jokes every day
-- Same "funny reaction" backgrounds
-- Repetitive content
+Script generation uses the configured Gemini free route first, then Groq and Cloudflare Workers AI only when each provider has credentials and its free-tier confirmation variable is enabled. Provider limits and availability vary by account, model, and time. A 429 does not guarantee a later fallback will work. The wrapper skips a rate-limited provider for the rest of the same workflow run, tries other explicitly enabled free routes, and stops generation if every route fails. It does not automatically enable paid usage. Provider free tiers may change; this project cannot promise zero cost forever.
 
-**After:**
-- ✅ Trending jokes from Reddit (r/Jokes, r/dadjokes, r/cleanjokes)
-- ✅ 6 varied background keywords (funny reaction, people laughing, comedy show, etc.)
-- ✅ Joke tracking (prevents repetition for 30 days)
-- ✅ Visual tracking (no repeated backgrounds)
+## Quality and publishing safeguards
 
-#### 3. Daily Documentary (4:30 PM IST)
-**Before:**
-- Static topic list
-- Possible visual repetition
-- Suboptimal upload time
+Psychology scripts receive a second-pass review for evidence support, timeline and cause/effect consistency, clarity, accurate titles, and clinical boundaries. Rejected or malformed reviews stop the run. Keep the public gate disabled until a current private sample has passed content and upload inspection.
 
-**After:**
-- ✅ Trending topics (Google Trends + YouTube RSS + Reddit)
-- ✅ Wikipedia integration for real content
-- ✅ 15 segments (8+ minutes for monetization)
-- ✅ Visual tracking (no repeated backgrounds)
-- ✅ Optimal upload time (4:30 PM IST)
+YouTube recommendations are personalized and cannot be guaranteed by upload cadence. Daily output is a production target, not evidence of future views or monetization.
 
----
+## Channel and monetization baseline
 
-## 🛡️ YouTube Compliance (All Workflows)
+YouTube Studio showed 37 subscribers, no qualifying public uploads or public watch hours in the prior windows, and 9 qualified Shorts views as of December 18, 2026. Those figures make a three-month monetization goal ambitious and uncertain.
 
-### Copyright Safety
-✅ **Visuals**: Pexels (royalty-free, commercial use)  
-✅ **Voice**: Edge-TTS (Microsoft, free for YouTube)  
-✅ **Content**: Wikipedia (public domain) + Reddit (user-submitted)  
-✅ **Music**: None (avoids copyright)  
+For new YPP applicants, YouTube's published standard is 1,000 subscribers plus 4,000 valid public watch hours in the prior 12 months or 10 million valid public Shorts views in 90 days through January 31, 2027. YouTube states that new applicants from February 1, 2027 need 8,000 valid public watch hours or 20 million valid public Shorts views, alongside 1,000 subscribers. The expanded YPP entry tier has lower thresholds for early features in eligible regions; it is not the full advertising-revenue threshold. Verify current eligibility in YouTube Studio before applying.
 
-### Policy Compliance
-✅ **No reused content** (tracking prevents repetition)  
-✅ **Educational value** (facts, documentaries)  
-✅ **Entertainment value** (clean jokes)  
-✅ **Original narration** (unique script generation)  
-✅ **Proper attribution** (Wikipedia sources cited)  
-✅ **Family-friendly** (clean content, all ages)  
+Private uploads do not count toward public eligibility thresholds. Treat targets as arithmetic planning scenarios, not forecasts or promises.
 
-### Strike Prevention
-✅ **No copyright violations** (all assets royalty-free)  
-✅ **No spam** (trending content, not clickbait)  
-✅ **No misleading metadata** (accurate titles/descriptions)  
-✅ **No inappropriate content** (clean jokes, educational facts)  
+## Current verification and next action
 
----
-
-## 📈 Monetization Acceleration
-
-### Requirements
-- **1,000 subscribers** - Expected in 3 months
-- **4,000 watch hours** - Expected in 40 days (with documentaries)
-
-### Strategy
-1. **Documentary videos** (8+ min) drive watch time
-2. **Trending content** increases discoverability
-3. **Consistent schedule** builds audience
-4. **Quality content** increases retention
-
-### Timeline
-- **Month 1**: 200-400 subs, 500 hours
-- **Month 2**: 600-800 subs, 2,000 hours
-- **Month 3**: 1,000+ subs, 4,000+ hours ✅
-- **Month 4**: MONETIZED! 🎉
-
----
-
-## 🎯 Key Features (All Workflows)
-
-### Trending Detection
-- ✅ Google Trends (documentaries)
-- ✅ YouTube RSS (documentaries)
-- ✅ Reddit (facts, jokes, documentaries)
-- ✅ Fallback to curated content
-
-### Repetition Prevention
-- ✅ Visual tracking (used_videos.json)
-- ✅ Content tracking (used_jokes.json)
-- ✅ 30-day cleanup (jokes/facts)
-- ✅ 90-day cleanup (videos)
-
-### Visual Variety
-- ✅ 6 different keywords per workflow
-- ✅ Keyword rotation based on content
-- ✅ Segment index variation
-- ✅ Never repeats same background
-
----
-
-## 💰 Cost Analysis
-
-| Service | Usage | Cost |
-|---------|-------|------|
-| GitHub Actions | 390 min/mo | $0 |
-| Pexels API | 450 videos/mo | $0 |
-| Edge-TTS | 90 videos/mo | $0 |
-| Wikipedia | 30 req/mo | $0 |
-| Google Trends | 30 req/mo | $0 |
-| YouTube RSS | 30 req/mo | $0 |
-| Reddit API | 360 req/mo | $0 |
-
-**Total: $0/month** ✅
-
----
-
-## 📊 Expected Results
-
-### Daily Output
-- **9:00 AM**: Trending fact video (30-50s)
-- **4:30 PM**: Trending documentary (8-10 min)
-- **9:00 PM**: Trending meme video (30-50s)
-
-### Weekly Output
-- 7 fact videos
-- 7 documentary videos
-- 7 meme videos
-- **Total: 21 videos/week**
-
-### Monthly Output
-- 30 fact videos
-- 30 documentary videos
-- 30 meme videos
-- **Total: 90 videos/month**
-
-### Content Variety
-- ✅ 90 unique facts (tracked)
-- ✅ 90 unique jokes (tracked)
-- ✅ 30 unique documentaries (trending)
-- ✅ 1,350 unique backgrounds (tracked)
-- ✅ ZERO repetition
-
----
-
-## ✅ Deployment Status
-
-**Commit**: e1e2e55  
-**Status**: ✅ Pushed to GitHub  
-**Live**: All workflows updated  
-
-### Files Modified
-- `src/content.py` - Added trending fact detection
-- `src/generator.py` - Added varied keywords for facts
-- `used_jokes.json` - Tracks facts and jokes
-
-### Next Runs
-- **Facts**: Tomorrow 9:00 AM IST
-- **Documentary**: Tomorrow 4:30 PM IST
-- **Memes**: Tomorrow 9:00 PM IST
-
----
-
-## 🎊 Summary
-
-### All Three Workflows Now:
-✅ Use trending content (Reddit + Google Trends + YouTube)  
-✅ Prevent repetition (visual + content tracking)  
-✅ Follow YouTube policies (copyright safe, educational)  
-✅ Optimize for monetization (8+ min docs, trending topics)  
-✅ Accelerate subscriber growth (quality + consistency)  
-✅ Cost $0 forever (all free-tier services)  
-
-### Your Channel Will:
-✅ **Avoid strikes** (compliant with all policies)  
-✅ **Get monetized faster** (3 months vs 6+ months)  
-✅ **Grow subscribers** (trending content + quality)  
-✅ **Generate revenue** (mid-roll ads on documentaries)  
-✅ **Run autonomously** (100% cloud-based)  
-
-**You're all set for YouTube success!** 🚀
+The editorial-review tests passed in CI on commit `7fca64e`. A new regression check now verifies that a provider is not called again after a 429 in the same workflow run. The next meaningful check is a private test on the latest workflow that exercises provider fallback and editorial review. Inspect the script, rendered video, thumbnail, processing status, and privacy before any public schedule change.
