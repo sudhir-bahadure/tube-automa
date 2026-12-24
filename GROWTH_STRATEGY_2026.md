@@ -8,11 +8,13 @@ The business objective is not upload volume. It is qualified long-form watch tim
 
 ## Current system status
 
-- The project is on the `main` line and the private upload path has been exercised successfully. The test short “The Weight of Asking” processed in HD and remains private.
-- The latest private test exposed an editorial issue: its first research links did not match the topic. The research layer is being tightened to reject weakly related abstracts before they reach a script or description.
-- Scheduled public publishing remains gated. The workflow must retain private manual runs and exact channel identity checks; a private pipeline test does not certify a new video for public release.
-- YouTube Studio also showed an owner identity-verification request. The channel owner must complete any requested account documentation in Studio before relying on YPP application features.
-- The initial operating cadence is now two Shorts and one long-form episode weekly. No upload target overrides factual accuracy, originality or viewer value.
+- YouTube Studio showed 37 subscribers, 0 qualifying public uploads, 0 qualified public watch hours and 9 qualified Shorts views; the Earn page says these figures are as of 18 December 2026.
+- The two most recent TubeAutoma tests were private. One had a faulty example in its auto-captions; it remains private and is not a public channel upload.
+- The short-script prompt now requires causal and timeline consistency. A second-pass, source-aware editorial review blocks a draft if it returns critical issues or an invalid result. This reduces risk but cannot prove every claim true.
+- CI passed for the new reviewer and its fail-closed tests on 24 December 2026.
+- The primary workflow is configured for one daily slot: two long-form uploads and five Shorts each week. A second Sunday long-form schedule was removed to prevent duplicate uploads.
+- The repository variable `YOUTUBE_AUTOPUBLISH_ENABLED` is currently unset. Scheduled jobs therefore remain disabled. A private test of the new second-pass review is still required before activating public scheduling.
+- No third-party API quota or model availability is guaranteed. If all confirmed free providers fail or review rejects a script, the run should stop without uploading.
 
 ## Monetization route
 
@@ -35,7 +37,7 @@ The expanded YPP early-access thresholds (500 subscribers, 3 valid public upload
 
 Shorts Feed watch time does not count towards the long-form watch-hour route. Private and unlisted videos also do not count. Reaching a threshold does not guarantee acceptance: YouTube reviews the whole channel for policy compliance.
 
-**Strategic choice:** build toward the announced 8,000-hour long-form route now, because a new channel that applies after February 1, 2027 will face the higher threshold. Use Shorts for discovery and subscriber acquisition, not as the primary ad-revenue plan. At a 4-minute average view duration, 8,000 hours requires approximately 120,000 qualified long-form views; at 5 minutes, approximately 96,000. Across 52 weekly long-form videos, that averages about 2,308 or 1,846 qualified views per episode respectively. These are arithmetic planning benchmarks, not forecasts.
+**Strategic choice:** build primarily toward long-form watch hours and use Shorts as discovery. A 4-minute average view duration would require about 120,000 qualified long-form views to reach 8,000 hours; at 5 minutes, about 96,000. At two long-form releases each week for 90 days (about 26 videos), that means roughly 4,615 or 3,692 qualified views per episode on average. These are arithmetic requirements, not forecasts. From the last Studio snapshot (37 subscribers), reaching 1,000 by 24 March requires 963 net new subscribers, around 10.7 per day over 90 days. The three-month monetization target is a stretch, not a result the workflow can promise. A YPP review typically takes about a month after applying, so the eligibility threshold must be reached earlier than the desired payout date.
 
 
 Official policy references:
@@ -62,17 +64,23 @@ Official policy references:
 
 ## 90-day publishing experiment
 
-Do not start with seven Shorts every week. Start with a controlled cadence that allows enough topic variety and enough time to inspect performance.
+The user has set a daily public-visibility goal. Test one distinct upload per day only after the private review pass and the channel destination checks succeed:
 
-| Format | Cadence | Target length | Purpose |
-|---|---:|---:|---|
-| Original long-form explainer | 1/week | 8–12 minutes | Watch hours, trust, deeper learning |
-| Companion Shorts | 2/week | 30–50 seconds | Discovery and subscriber conversion |
-| Community post | 1/week when available | Poll/question | Learn audience interests and invite discussion |
+| Day | Format | Purpose |
+|---|---|---|
+| Monday | Short, 30–50 seconds | Discovery: one misconception or one practical example |
+| Tuesday | Short, 30–50 seconds | Discovery: a distinct question in the weekly theme |
+| Wednesday | Long-form, 8–12 minutes | Watch hours and deeper explanation |
+| Thursday | Short, 30–50 seconds | Discovery: a separate scenario, not a duplicate cut |
+| Friday | Short, 30–50 seconds | Discovery: one counterexample or myth check |
+| Saturday | Short, 30–50 seconds | Discovery and a relevant long-form next step |
+| Sunday | Long-form, 8–12 minutes | Watch hours and the next weekly theme |
 
-The workflow schedules Shorts on Tuesday and Thursday and one long-form episode on Sunday (14:00 UTC). Run this for 90 days only after public scheduling is intentionally enabled. Treat upload time as an operational choice, not a ranking tactic. Do not increase frequency until retention, returning viewers and editorial quality justify it.
+The daily time slot is 14:00 UTC. It is an operational choice, not an algorithmic advantage. Revisit it only after Studio reports show when viewers are active. Shorts do not add watch time toward the long-form YPP watch-hour threshold.
 
-Each Short should be a distinct mini-explainer related to the weekly long-form theme—not merely a duplicate cut-down. It should point viewers to the relevant full episode when a matching video exists.
+The cadence is an experiment and a workload commitment. Every script must address a distinct question, use a concrete example and a useful qualification. If review or rendering fails, the video is held; the system must not replace a failed script with generic filler to keep a streak.
+
+Each Short should add a separate, useful entry point to the same topic cluster and link to the corresponding public long-form video where one exists. Do not upload the long-form script as seven lightly reworded Shorts.
 
 ## 2026 format and audience evidence
 
@@ -187,25 +195,24 @@ YouTube says audience-retention data generally takes 1–2 days to process. Comp
 
 ## 30 / 60 / 90 day gates
 
-### Days 1–30: establish a trustworthy baseline
-- Publish 4 Shorts/week and 1 long video/week.
-- Test 4 topic clusters, with distinct concepts and examples.
-- Confirm video quality, audio, captions, thumbnails and source links.
-- Build a baseline from at least 4 long videos and 16 Shorts.
-- Do not scale output yet.
+### Days 1–30: prove the pipeline and establish a baseline
+- Complete and inspect one private run using the new second-pass editorial review.
+- Only then activate the daily schedule, if all free-provider, destination, thumbnail, caption and visibility checks pass.
+- If active, target 35 Shorts and 10 long-form videos; these are publishing targets, not expected view counts.
+- Measure each format separately. Check 24-hour, 7-day and 28-day views, average view duration, average percentage viewed, impressions and CTR where available, subscribers gained, and returning viewers.
+- Audit all seven scripts each week for factual grounding and meaningful variation.
 
-### Days 31–60: double down on evidence
-- Identify the top two topic clusters using retention, watch time and subscribers gained.
-- Produce follow-ups with new questions and distinct story structures.
-- Improve openings, pacing, visual changes and thumbnail clarity.
-- Retire weak formats rather than flooding the channel.
+### Days 31–60: follow actual audience response
+- Identify the strongest two topic clusters using retention, subscriber conversion and returning-viewer signals.
+- Build new angles within those clusters; keep each story, examples and visual plan distinct.
+- If a provider limit or editorial review blocks a run, preserve that failure and let the next scheduled run proceed; never publish an unreviewed draft.
+- Compare title and thumbnail variants one variable at a time.
 
-### Days 61–90: focus and scale carefully
-- Keep the best two or three series.
-- Increase output only if quality gates and retention are holding.
-- Build playlists around viewer journeys.
-- Create a "start here" long-form video and use end screens to guide the next watch.
-- Review the channel's public-facing library for repetitive templates before applying to YPP.
+### Days 61–90: scale the best material and assess YPP readiness
+- Keep the daily cadence only if editorial quality and production reliability remain stable.
+- Use long-form episodes as the primary watch-hour route and Shorts as discovery.
+- Review the public library for repeated templates, unsupported claims, misleading packaging and duplicated stories.
+- Apply only when the current Earn page confirms eligibility and the whole channel meets monetization policies. A threshold alone does not guarantee YPP approval or ad revenue.
 
 ## Monetization layers
 
